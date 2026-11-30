@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOMON VICE — Маркетплейси Насли Нав дар Тоҷикистон</title>
+    <!-- Шрифтҳо ва Иконкаҳо -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <!-- Харитаи Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Навори эълони Скидкаҳои Калон (Пешакӣ) -->
+    <div class="mega-promo-bar">
+        <div class="promo-track">
+            <span>🔥 ДИҚҚАТ! СКИДКАИ КАЛОН ДАР ТОҶИКИСТОН: Ҷумъаи Сиёҳ то -70% барои iPhone 16, Мошинҳо ва Хонаҳо!</span>
+            <span>⚡ АКСИЯИ НАВ: Ҳангоми харид тавассути Alif ва DC нақдӣ 15% кешбэк!</span>
+            <span>🚀 ЗИЁДА АЗ 520 МОЛИ НАВ ИЛОВА ШУД — Нархҳои дақиқи бозори Корвон, Садбарг ва Душанбе!</span>
+        </div>
+    </div>
+
+    <!-- Сарлавҳа (Header) -->
+    <header class="vice-header">
+        <div class="logo">
+            <span class="logo-somon">SOMON</span><span class="logo-vice">VICE</span>
+            <span class="badge-tj">TJ</span>
+        </div>
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Ҷустуҷӯи 520+ мол (iPhone, Mercedes, Хона, Ноутбук...)">
+            <select id="cityFilter">
+                <option value="all">Ҳамаи Тоҷикистон</option>
+                <option value="Душанбе">Душанбе</option>
+                <option value="Хуҷанд">Хуҷанд</option>
+                <option value="Бохтар">Бохтар</option>
+                <option value="Кӯлоб">Кӯлоб</option>
+                <option value="Хоруғ">Хоруғ</option>
+            </select>
+        </div>
+
+        <div class="header-actions">
+            <button class="btn-neon" onclick="scrollToSection('map-section')"><i class="fas fa-map-marked-alt"></i> Харита</button>
+            <button class="btn-neon" onclick="scrollToSection('stats-section')"><i class="fas fa-chart-line"></i> Статистика</button>
+            <button class="btn-ai" onclick="toggleAI()"><i class="fas fa-robot"></i> Vice AI</button>
+        </div>
+    </header>
+
+    <!-- Қисми асосии GTA 6 Hero -->
+    <section class="hero-vice">
+        <div class="hero-content">
+            <div class="vice-tag">БОЗОРИ №1 ДАР ТОҶИКИСТОН</div>
+            <h1>ХАРИДУ ФУРӮШ ДАР САТҲИ <span>VICE CITY</span></h1>
+            <p>Зиёда аз 520 моли воқеӣ бо нархҳои дақиқи Тоҷикистон, харитаи зинда, пешгӯии скидкаҳои калон ва ёрдамчии зеҳни сунъӣ.</p>
+            <div class="hero-stats">
+                <div class="h-stat"><b id="totalCount">520</b><span>Молҳои фаъол</span></div>
+                <div class="h-stat"><b>-70%</b><span>Скидкаи наздик</span></div>
+                <div class="h-stat"><b>24/7</b><span>Дастгирии AI</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Категорияҳо -->
+    <div class="categories-bar">
+        <button class="cat-btn active" data-cat="all">Ҳамааш (520+)</button>
+        <button class="cat-btn" data-cat="Телефонҳо">📱 Телефонҳо</button>
+        <button class="cat-btn" data-cat="Мошинҳо">🚗 Мошинҳо</button>
+        <button class="cat-btn" data-cat="Хонаҳо">🏢 Хонаҳо</button>
+        <button class="cat-btn" data-cat="Компютерҳо">💻 Ноутбук ва ПК</button>
+        <button class="cat-btn" data-cat="Либос">👟 Либос ва Бренд</button>
+        <button class="cat-btn" data-cat="Техникаи хона">📺 Техникаи хона</button>
+    </div>
+
+    <!-- Бахши эълони пешакии скидкаҳо -->
+    <section class="upcoming-discounts">
+        <div class="section-title">
+            <h2><i class="fas fa-fire"></i> СКИДКАҲОИ КАЛОНЕ, КИ ПЕШАКӢ ЭЪЛОН ШУДААНД</h2>
+            <span class="live-dot">LIVE ТАҚВИМ</span>
+        </div>
+        <div class="discount-cards">
+            <div class="d-card">
+                <span class="d-date">Пас аз 2 рӯз</span>
+                <h3>Ҷумъаи Бунафш (Душанбе Мол)</h3>
+                <p>Тахфиф то <b>50%</b> барои ҳамаи смартфонҳо ва гаҷетҳо.</p>
+            </div>
+            <div class="d-card">
+                <span class="d-date">Ин ҳафта</span>
+                <h3>Ярмаркаи Мошинҳои Хуҷанд</h3>
+                <p>Нархҳо то <b>15,000 сомонӣ</b> арзонтар барои мошинҳои электромобил.</p>
+            </div>
+            <div class="d-card">
+                <span class="d-date">Охири моҳ</span>
+                <h3>Фестивали Хонаҳои Навсохт</h3>
+                <p>Пешпардохт 0% ва тахфифи <b>800 сомонӣ</b> барои ҳар як м².</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Каталоги молҳо -->
+    <main class="catalog-container">
+        <div class="catalog-header">
+            <h2>Эълонҳои Тоза дар Тоҷикистон (<span id="showingCount">0</span>)</h2>
+            <select id="sortSelect">
+                <option value="default">Мураттабсозӣ: Навтарин</option>
+                <option value="cheap">Аввал арзон</option>
+                <option value="expensive">Аввал қимат</option>
+                <option value="discount">Скидкаи калон</option>
+            </select>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+            <!-- Молҳо тавассути JS ба таври худкор ворид мешаванд -->
+        </div>
+
+        <div class="pagination">
+            <button id="loadMoreBtn" class="btn-load-more">Намоиши боз 40 моли дигар <i class="fas fa-chevron-down"></i></button>
+        </div>
+    </main>
+
+    <!-- Харитаи Интерактивии Тоҷикистон -->
+    <section id="map-section" class="map-section">
+        <div class="section-title">
+            <h2><i class="fas fa-map-pin"></i> ХАРИТАИ ЗИНДАИ МОЛҲО ДАР ТОҶИКИСТОН</h2>
+            <p>Ба болои нуқтаҳо пахш кунед, то бинед кадом мол дар кадом шаҳр фурӯхта мешавад</p>
+        </div>
+        <div id="tajikistanMap"></div>
+    </section>
+
+    <!-- Статистикаи Бозори Тоҷикистон -->
+    <section id="stats-section" class="stats-section">
+        <h2><i class="fas fa-chart-pie"></i> СТАТИСТИКАИ НАРХҲО ВА БОЗОР (2026)</h2>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h4>Нархи миёнаи 1м² хона (Душанбе)</h4>
+                <div class="stat-num">9,850 сомонӣ</div>
+                <div class="progress-bar"><div class="fill" style="width: 78%;"></div></div>
+                <small>+4.2% нисбат ба моҳи гузашта</small>
+            </div>
+            <div class="stat-box">
+                <h4>Талаботи баландтарин</h4>
+                <div class="stat-num">Электромобилҳо (BYD / Zeekr)</div>
+                <div class="progress-bar"><div class="fill pink" style="width: 92%;"></div></div>
+                <small>64% харидорон имсол электромобил меҷӯянд</small>
+            </div>
+            <div class="stat-box">
+                <h4>Сарфаи миёна аз скидкаҳо</h4>
+                <div class="stat-num">1,420 сомонӣ</div>
+                <div class="progress-bar"><div class="fill cyan" style="width: 65%;"></div></div>
+                <small>Дар як хариди калон тавассути Somon Vice</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Равзанаи Маълумоти Пурраи Мол (Modal) -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-body" id="modalBody">
+                <!-- Маълумоти муфассали мол инҷо мебарояд -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Чат-боти Ёрдамчии ИИ (AI) -->
+    <div class="ai-widget" id="aiWidget">
+        <div class="ai-header">
+            <span><i class="fas fa-robot"></i> SOMON VICE AI — Мушовири Шумо</span>
+            <button onclick="toggleAI()">&times;</button>
+        </div>
+        <div class="ai-messages" id="aiMessages">
+            <div class="msg bot">Салом! Ман ёрдамчии зеҳни сунъии Somon Vice ҳастам. Метавонам нархи ҳама чизро дар Тоҷикистон гӯям, моли арзон ёбам ё аз скидкаҳои оянда хабар диҳам! Чӣ меҷӯед?</div>
+        </div>
+        <div class="ai-input">
+            <input type="text" id="aiInput" placeholder="Масалан: Нархи iPhone 15 чанд аст?">
+            <button onclick="sendAIMessage()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <footer class="vice-footer">
+        <p>© 2026 SOMON VICE TAJIKISTAN — Ҳамаи ҳуқуқҳо ҳифз шудаанд. Графика ва системаи насли нав.</p>
+    </footer>
+
+    <!-- Скриптҳои Харита ва Лоиҳа -->
+    <script src="https://unpkg.com"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TAJIK SOLAR 3D — Энергияи Офтобӣ (Sunset Edition)</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HUD Header -->
+    <header class="sunset-nav">
+        <div class="brand">
+            <i class="fas fa-sun sun-spin"></i>
+            <span>TAJIK<b>SOLAR</b></span>
+            <span class="badge-3d-top">3D SUNSET</span>
+        </div>
+        <nav class="nav-menu">
+            <a href="#solar-3d-lab">Стансияи 3D</a>
+            <a href="#solar-calc">Ҳисобкунаки Барқ</a>
+            <a href="#solar-catalog">Таҷҳизоти 3D</a>
+        </nav>
+        <div class="weather-live">
+            <i class="fas fa-bolt"></i> 300+ Рӯзи Офтобӣ / Сол
+        </div>
+    </header>
+
+    <!-- HERO SECTION БО ҒУРУБИ ОФТОБ ВА 3D -->
+    <section class="sunset-hero">
+        <div class="sunset-sun-orb"></div>
+        <div class="sunset-horizon-grid"></div>
+
+        <div class="hero-container">
+            <div class="hero-left">
+                <span class="pill-tag">ИСТИҚЛОЛИЯТИ ЭНЕРГЕТИКИИ ХОНАИ ШУМО</span>
+                <h1>БАРҚИ БЕПОЁН АЗ <span>ҒУРУБИ ОФТОБИ</span> ТОҶИКИСТОН</h1>
+                <p>Системаҳои муосири офтобӣ бо панелҳои Monocrystalline, инверторҳои гибридии 5кВт–15кВт ва аккумуляторҳои LiFePO4. Ҳамаи системаро дар <b>3D</b> бубинед ва барои хонаи худ ҳисоб кунед!</p>
+                <div class="hero-actions">
+                    <a href="#solar-calc" class="btn-sunset-primary"><i class="fas fa-calculator"></i> Ҳисоби Барқи Хона</a>
+                    <a href="#solar-3d-lab" class="btn-sunset-outline"><i class="fas fa-cube"></i> Дидани Модели 3D</a>
+                </div>
+            </div>
+
+            <!-- 3D Стансияи Офтобӣ дар Hero -->
+            <div class="hero-right">
+                <div id="heroSolar3D" class="canvas-3d-box"></div>
+                <div class="hint-3d"><i class="fas fa-hand-pointer"></i> Бо муш ё ангушт 360° гардонед</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БАХШИ 2: 3D EXPLODED VIEW (СОХТОРИ СТАНСИЯИ ОФТОБӢ) -->
+    <section id="solar-3d-lab" class="lab-section">
+        <div class="section-head">
+            <span>ТЕХНОЛОГИЯИ 3D</span>
+            <h2>СОХТОРИ ДОХИЛИИ СТАНСИЯИ ОФТОБӢ (3D РАЗБОР)</h2>
+        </div>
+
+        <div class="lab-grid">
+            <div class="lab-viewer">
+                <div id="labSolar3D" class="canvas-3d-box large"></div>
+                <div class="lab-controls">
+                    <button onclick="toggleSolarExplode()" class="btn-sunset-primary">
+                        <i class="fas fa-layer-group"></i> Ҷудо / Ҷамъ кардани қисмҳои 3D
+                    </button>
+                    <button onclick="toggleNightMode()" class="btn-sunset-outline">
+                        <i class="fas fa-moon"></i> Санҷиши Реҷаи Шабона (Аз Аккумулятор)
+                    </button>
+                </div>
+            </div>
+
+            <div class="lab-cards">
+                <div class="info-card-3d">
+                    <div class="c-num">01</div>
+                    <h3>Панели Офтобии N-Type 580W</h3>
+                    <p>Ҳатто ҳангоми ғуруби офтоб ва ҳавои абрнок то 22.8% самаранокӣ медиҳад. Кафолат: 25 сол.</p>
+                </div>
+                <div class="info-card-3d">
+                    <div class="c-num">02</div>
+                    <h3>Инвертори Гибридии Smart 6.2 кВт</h3>
+                    <p>Ҳам аз офтоб, ҳам аз шабакаи давлатӣ ва ҳам аз аккумулятор кор мекунад. Гузариш дар 0.01 сония!</p>
+                </div>
+                <div class="info-card-3d">
+                    <div class="c-num">03</div>
+                    <h3>Батареяи LiFePO4 (51.2V 100Ah)</h3>
+                    <p>Зиёда аз 6,000 давраи пуркунӣ (15 сол хизмат). Тамоми шаб яхдон, телевизор, рӯшноӣ ва насосро мебардорад.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- БАХШИ 3: ҲИСОБКУНАКИ ДАҚИҚИ БАРҚИ ХОНА -->
+    <section id="solar-calc" class="calc-section">
+        <div class="calc-panel">
+            <div class="section-head">
+                <span>КАЛКУЛЯТОРИ ҲУШМАНД</span>
+                <h2>БАРОИ ХОНАИ ШУМО ЧӢ ҚАДАР БАРҚ ЛОЗИМ АСТ?</h2>
+            </div>
+
+            <div class="appliances-grid">
+                <label class="app-check"><input type="checkbox" value="150" checked> <span>❄️ Яхдон (150 Вт)</span></label>
+                <label class="app-check"><input type="checkbox" value="200" checked> <span>💡 Рӯшноӣ ва ТВ (200 Вт)</span></label>
+                <label class="app-check"><input type="checkbox" value="1500"> <span>❄️ Кондитсионер 12 (1500 Вт)</span></label>
+                <label class="app-check"><input type="checkbox" value="1100"> <span>💧 Насоси обкашӣ (1100 Вт)</span></label>
+                <label class="app-check"><input type="checkbox" value="2000"> <span>🧺 Мошинаи ҷомашӯӣ (2000 Вт)</span></label>
+                <label class="app-check"><input type="checkbox" value="1800"> <span>🔥 Термекс / Чойҷӯш (1800 Вт)</span></label>
+            </div>
+
+            <div class="calc-action">
+                <button onclick="calculateSolarSystem()" class="btn-sunset-primary">
+                    <i class="fas fa-sun"></i> ҲИСОБ КАРДАНИ КОМПЛЕКТ ВА НАРХ
+                </button>
+            </div>
+
+            <div id="solarCalcResult" class="calc-output"></div>
+        </div>
+    </section>
+
+    <!-- БАХШИ 4: КАТАЛОГИ 3D-И ТАҶҲИЗОТ -->
+    <section id="solar-catalog" class="catalog-section">
+        <div class="section-head">
+            <span>МАҒОЗАИ 3D ДАР ТОҶИКИСТОН</span>
+            <h2>КОМПЛЕКТҲО ВА ТАҶҲИЗОТИ ОФТОБӢ (3D VIEW)</h2>
+        </div>
+        <div class="products-3d-grid" id="solarProductsGrid"></div>
+    </section>
+
+    <!-- 3D MODAL VIEWER -->
+    <div id="solarModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeSolarModal()">&times;</button>
+            <div class="modal-split">
+                <div id="modalSolar3D" class="canvas-3d-box"></div>
+                <div id="modalSolarDetails" class="modal-details"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="sunset-footer">
+        <p>© 2026 TAJIK SOLAR 3D — Душанбе, Хуҷанд, Бохтар, Кӯшониён. Насб ва кафолати расмӣ дар тамоми Тоҷикистон.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

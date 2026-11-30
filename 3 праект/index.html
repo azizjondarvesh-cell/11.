@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEO PUMP TJ — Маркази 3D-и Моторҳои Об (Forza & Vice Edition)</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <link rel="stylesheet" href="https://unpkg.com" />
+    <script src="https://cloudflare.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HUD Навигация (Forza Horizon / GTA Style) -->
+    <header class="horizon-nav">
+        <div class="brand">
+            <span class="leo-logo">LEO<span>PUMP</span></span>
+            <span class="edition-badge">KUSHONIYON • 3D EDITION</span>
+        </div>
+        <nav class="nav-links">
+            <a href="#scrolly-3d"><i class="fas fa-cube"></i> 3D Разбор (Exploded)</a>
+            <a href="#catalog-50"><i class="fas fa-tachometer-alt"></i> 52 Модели LEO</a>
+            <a href="#kushoniyon-map"><i class="fas fa-map-marker-alt"></i> Харитаи Кӯшониён</a>
+        </nav>
+        <div class="nav-telemetry">
+            <span class="rpm-pill"><i class="fas fa-bolt"></i> 2850 RPM</span>
+            <span class="loc-pill">Хатлон, Кӯшониён</span>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-horizon">
+        <div class="hero-overlay"></div>
+        <div class="hero-text">
+            <div class="festival-tag">FORZA HYDRO FESTIVAL • ТОҶИКИСТОН</div>
+            <h1>ҚУДРАТИ ОБ ДАР ФОРМАТИ <span>3D</span></h1>
+            <p>Насли нави насосҳои обкашии <b>LEO PUMP</b> барои хона, заминҳои кишоварзӣ ва обёрии ноҳияи Кӯшониён. Поёнро скролл кунед, то сохтори дохилии моторро дар 3D бубинед!</p>
+            <div class="hero-btns">
+                <a href="#scrolly-3d" class="btn-forza"><i class="fas fa-cogs"></i> Дидани 3D Разбор</a>
+                <a href="#catalog-50" class="btn-vice"><i class="fas fa-th-large"></i> Интихоби 52 Модел</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCROLLYTELLING WITH 3D EXPLODED VIEW -->
+    <section id="scrolly-3d" class="scrolly-wrapper">
+        <div class="scrolly-sticky-canvas">
+            <div id="hero3DCanvas"></div>
+            <div class="hud-3d-overlay">
+                <div class="hud-box">
+                    <span>ҲОЛАТИ 3D:</span>
+                    <b id="explodeStatus">ҶАМЪШУДА (0%)</b>
+                </div>
+                <div class="hud-box">
+                    <span>ҚИСМИ ФАЪОЛ:</span>
+                    <b id="activePartName">Корпуси чӯянии LEO</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="scrolly-steps">
+            <div class="step-card" data-step="0">
+                <span class="step-num">01 / 04</span>
+                <h2>Корпуси Муҳофизатии Чӯянӣ (Cast Iron)</h2>
+                <p>Муҳофизати зидди зангзанӣ бо рӯйпӯши махсуси электрофорезӣ. Барои оби Тоҷикистон ва фишори баланд тобовар аст.</p>
+            </div>
+            <div class="step-card" data-step="1">
+                <span class="step-num">02 / 04</span>
+                <h2>Парраҳои Пӯлоди Зангназананда (AISI 304)</h2>
+                <p>Парраи марказгурези баландихтисос, ки обро то баландии 65 метр бо суръати 2850 гардиш дар як дақиқа мебарорад.</p>
+            </div>
+            <div class="step-card" data-step="2">
+                <span class="step-num">03 / 04</span>
+                <h2>Ротор ва Печи Мисини 100% (Copper Winding)</h2>
+                <p>Муҳаррики сермаҳсул бо муҳофизати гармӣ (Thermal Protector) — ҳангоми паст шудани шиддати барқ мотор намесӯзад.</p>
+            </div>
+            <div class="step-card" data-step="3">
+                <span class="step-num">04 / 04</span>
+                <h2>Контроллери Ҳушманди LEO Smart-Head</h2>
+                <p>Ҳангоми кушодани крани об худкор ба кор медарояд ва ҳангоми беобӣ моторро хомӯш мекунад.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГИ 52 МОДЕЛИ LEO PUMP -->
+    <section id="catalog-50" class="catalog-section">
+        <div class="section-header">
+            <div>
+                <span class="sub-tag">ГАРАЖИ РАСМИИ LEO</span>
+                <h2>52 МОДЕЛИ НАСОСҲОИ LEO БО НАРХИ ТОҶИКИСТОН</h2>
+            </div>
+            <div class="filter-controls">
+                <input type="text" id="pumpSearch" placeholder="Ҷустуҷӯи модел (AJm, ACm, XKm, 1.5кВт...)">
+                <select id="pumpCategory">
+                    <option value="all">Ҳамаи силсилаҳо (52 модел)</option>
+                    <option value="AJm (Самосвас)">Силсилаи AJm (Худмаканда)</option>
+                    <option value="ACm (Марказгурез)">Силсилаи ACm (Барои киштзор)</option>
+                    <option value="XKm (Вихревой)">Силсилаи XKm (Хонагӣ)</option>
+                    <option value="Қубурӣ (Погружной)">Насосҳои Чоҳӣ (Погружной)</option>
+                    <option value="Автоматикӣ (Smart)">Насосҳои Автоматикӣ</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="pumps-grid" id="pumpsGrid">
+            <!-- 52 модел тавассути JS сохта мешаванд -->
+        </div>
+    </section>
+
+    <!-- ХАРИТАИ НОҲИЯИ КӮШОНИЁН -->
+    <section id="kushoniyon-map" class="map-container-section">
+        <div class="section-header">
+            <div>
+                <span class="sub-tag">GPS ТЕЛЕМЕТРИЯ</span>
+                <h2>МАҒОЗАҲО ВА НУҚТАҲОИ ХИЗМАТРАСОНИИ LEO ДАР КӮШОНИЁН</h2>
+                <p style="color:#a0b0d0; margin-top:5px;">Ҷамоатҳои Исмоили Сомонӣ, Бохтариён, Заргар, Сарвати Истиқлол ва Меҳнатобод</p>
+            </div>
+        </div>
+        <div id="kushoniyonMap"></div>
+    </section>
+
+    <!-- 3D MODAL VIEWER БАРОИ ҲАР ЯК МОТОР -->
+    <div id="pump3DModal" class="modal-3d">
+        <div class="modal-3d-box">
+            <button class="close-3d" onclick="close3DModal()">&times;</button>
+            <div class="modal-3d-layout">
+                <!-- Намоиши зиндаи 3D модели мотор -->
+                <div class="viewer-3d-pane">
+                    <div id="singlePump3DCanvas"></div>
+                    <div class="viewer-controls">
+                        <button onclick="toggleModalExplode()" class="btn-explode-toggle">
+                            <i class="fas fa-expand-arrows-alt"></i> Ҷудо кардани қисмҳо (Explode 3D)
+                        </button>
+                        <span>Бо муш (Mouse) моторро 360° гардонед</span>
+                    </div>
+                </div>
+                <!-- Маълумоти техникии мотор -->
+                <div class="specs-3d-pane" id="modalPumpInfo"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="forza-footer">
+        <p>© 2026 LEO PUMP TAJIKISTAN — Намояндагӣ дар ноҳияи Кӯшониён, вилояти Хатлон. Ҳамаи моделҳо дорои кафолати 2-сола мебошанд.</p>
+    </footer>
+
+    <script src="https://unpkg.com"></script>
+    <script src="script.js"></script>
+</body>
+</html>
